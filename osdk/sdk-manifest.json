@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166IndClea",
+  "ontologySha256": "b83adbd2ee87aa404e7a6ff807b9ca338a3e82e2d49b93b1226751ca0ca64a78",
+  "ontologyMetadataSha256": "a6271c61455b39e7255ed681602158f745f09c96a3344c83f78c5883c08faf7f",
+  "sdkTreeSha256": "b0e452019f0de43d80b2201220002f3fc2c7dda605d06a84ae6f6963d7a3f87e",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "06706a65a0de6da90ae01ab773fb5e1a2ac66635523959b5f4b6c59d63baab09"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "64c962beab0d3fbe04233e1f16732e7077aec9659882b004f3061189a0306f62"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "235c426a851b90899a6711e13d6226547e117bf82c9de1d371a39a88aa2dc558"
+    },
+    {
+      "path": "sdk/ontology/actions/commitGovernorDecision.ts",
+      "sha256": "07ee4b65dabfe1f0308381388f0844070dfa883a907f965e2a16f97bb73498dd"
+    },
+    {
+      "path": "sdk/ontology/actions/computePortfolioRanking.ts",
+      "sha256": "74fed4a3c3eff5638cf94a025c9cd11f3f94b11267b8adc7881f42b3bbd48476"
+    },
+    {
+      "path": "sdk/ontology/actions/registerInterventionCandidate.ts",
+      "sha256": "c823757716602be360586311580243d1ac9d03e9259732104b9971f36c0291f9"
+    },
+    {
+      "path": "sdk/ontology/actions/submitEvidenceDossier.ts",
+      "sha256": "ace5ec403b73f387981da4c47bcf0fd18aef0bacf9f82a9c2d997fbeb4ed09b2"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyLedgerApproval.ts",
+      "sha256": "284285ceaceca20549dabc2d0da1519aa44ccd41a2200e9a158673bfa8004444"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a5644e8beddc6ca8f6a9b2cd561bdcbe7c47d024527f629e5f190aaf9967e6cb"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b22efbcf6bafecca511cdf2bde4a7ae66f8ab6f324da5b4f610463211a4c5e66"
+    },
+    {
+      "path": "sdk/ontology/objects/AirQualityIntervention.ts",
+      "sha256": "9e93e2c63c681350e0af6b428198573e51d9d2cf311d85037c5f08073c2bc466"
+    },
+    {
+      "path": "sdk/ontology/objects/ApprovalLedgerEntry.ts",
+      "sha256": "4b9d3cbf372dd3afca0564f7a4de32b1761c863fb2161866bdc25b0ea7fcce3d"
+    },
+    {
+      "path": "sdk/ontology/objects/CouncilApproval.ts",
+      "sha256": "a3053a0a4a1d97006c454a8c5c2927ef20338c63ede29efd77bc83917fe5a856"
+    },
+    {
+      "path": "sdk/ontology/objects/EvidenceDossier.ts",
+      "sha256": "208a42ca769bd535e49571e29dac9df782186f239151f54982373f8e93602de4"
+    },
+    {
+      "path": "sdk/ontology/objects/PortfolioRanking.ts",
+      "sha256": "e26e5968ab2a41576a4f48f34146c5ea85bd10158d5226d514057e5eeef501df"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryFramework.ts",
+      "sha256": "9b1db8ec73e46a2733c7f4fd7c11e70dea4e48937cfba53ca716c9ee9457775e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

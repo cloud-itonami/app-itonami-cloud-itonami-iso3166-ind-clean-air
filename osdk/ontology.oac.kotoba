@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-ind-clean-air
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.indcleanairportfolio.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-ind-clean-air")
+  (:iri-base "https://itonami.cloud/ns/ind-clean-air-portfolio#")
+
+  (class :ind-clean-air-portfolio/AirQualityIntervention
+    (:extends [:kotoba/Resource])
+    (:implements [:ind-clean-air-portfolio/DomainGovernedArtifact])
+    (:primary-key :ind-clean-air-portfolio/entityId)
+    (:required [:ind-clean-air-portfolio/entityId :ind-clean-air-portfolio/interventionName :ind-clean-air-portfolio/cityCode :ind-clean-air-portfolio/stateCode :ind-clean-air-portfolio/pm25ExposureReduction :ind-clean-air-portfolio/equityScore :ind-clean-air-portfolio/feasibilityScore])
+    (:invariant "A candidate intervention may only be committed when both evidence dossier and council approval are independently verified against the approv")
+    (:meaning "Independent decision layer that re-derives evidence-completeness and council-approval from separately supplied ledger entries, never from a"))
+
+  (class :ind-clean-air-portfolio/EvidenceDossier
+    (:extends [:kotoba/Resource])
+    (:implements [:ind-clean-air-portfolio/DomainGovernedArtifact])
+    (:primary-key :ind-clean-air-portfolio/entityId)
+    (:required [:ind-clean-air-portfolio/entityId :ind-clean-air-portfolio/dossierReference :ind-clean-air-portfolio/evidenceCompleteness :ind-clean-air-portfolio/verificationStatus :ind-clean-air-portfolio/ledgerEntryId :ind-clean-air-portfolio/submittedAt])
+    (:invariant "Priority score weights are fixed: exposure-reduction 0.35, equity 0.35, feasibility 0.15, confidence 0.15; only governor-committed candidate")
+    (:meaning "Pure priority scoring and ranking function that orders committed interventions by a transparent composite score."))
+
+  (class :ind-clean-air-portfolio/CouncilApproval
+    (:extends [:kotoba/Resource])
+    (:implements [:ind-clean-air-portfolio/DomainGovernedArtifact])
+    (:primary-key :ind-clean-air-portfolio/entityId)
+    (:required [:ind-clean-air-portfolio/entityId :ind-clean-air-portfolio/approvalReference :ind-clean-air-portfolio/approvalStatus :ind-clean-air-portfolio/councilBody :ind-clean-air-portfolio/approvalDate :ind-clean-air-portfolio/ledgerEntryId])
+    (:invariant "Evidence completeness must be re-derived from the ledger, not accepted from the candidate's submission.")
+    (:meaning "Verification gate ensuring no candidate enters the ranking without independently verified evidence completeness."))
+
+  (class :ind-clean-air-portfolio/ApprovalLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:ind-clean-air-portfolio/DomainGovernedArtifact])
+    (:primary-key :ind-clean-air-portfolio/entityId)
+    (:required [:ind-clean-air-portfolio/entityId :ind-clean-air-portfolio/ledgerHash :ind-clean-air-portfolio/verificationResult :ind-clean-air-portfolio/verifiedAt :ind-clean-air-portfolio/immutable])
+    (:invariant "Council approval must be re-derived from the ledger, not accepted from the candidate's submission.")
+    (:meaning "Verification gate ensuring no candidate enters the ranking without independently verified council approval."))
+
+  (class :ind-clean-air-portfolio/PortfolioRanking
+    (:extends [:kotoba/Resource])
+    (:implements [:ind-clean-air-portfolio/DomainGovernedArtifact])
+    (:primary-key :ind-clean-air-portfolio/entityId)
+    (:required [:ind-clean-air-portfolio/entityId :ind-clean-air-portfolio/rankingTimestamp :ind-clean-air-portfolio/totalCandidates :ind-clean-air-portfolio/committedCount :ind-clean-air-portfolio/scoringWeights :ind-clean-air-portfolio/rankingVersion])
+    (:invariant "All interventions must map to a valid ISO 3166 subdivision code within the IND country scope.")
+    (:meaning "Defines the jurisdictional and regulatory boundaries within which interventions are evaluated."))
+
+  (class :ind-clean-air-portfolio/RegulatoryFramework
+    (:extends [:kotoba/Resource])
+    (:implements [:ind-clean-air-portfolio/DomainGovernedArtifact])
+    (:primary-key :ind-clean-air-portfolio/entityId)
+    (:required [:ind-clean-air-portfolio/entityId :ind-clean-air-portfolio/frameworkName :ind-clean-air-portfolio/jurisdictionCode :ind-clean-air-portfolio/effectiveDate :ind-clean-air-portfolio/isActive :ind-clean-air-portfolio/regulatoryBody])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A regulatory framework or policy instrument governing NCAP interventions in a given jurisdiction."))
+
+  (relation :ind-clean-air-portfolio/interventionHasEvidenceDossier
+    (:from :ind-clean-air-portfolio/AirQualityIntervention)
+    (:to :ind-clean-air-portfolio/EvidenceDossier)
+    (:foreign-key :ind-clean-air-portfolio/entityId))
+
+  (relation :ind-clean-air-portfolio/interventionHasCouncilApproval
+    (:from :ind-clean-air-portfolio/AirQualityIntervention)
+    (:to :ind-clean-air-portfolio/CouncilApproval)
+    (:foreign-key :ind-clean-air-portfolio/entityId))
+
+  (relation :ind-clean-air-portfolio/evidenceDossierVerifiedByLedger
+    (:from :ind-clean-air-portfolio/EvidenceDossier)
+    (:to :ind-clean-air-portfolio/ApprovalLedgerEntry)
+    (:foreign-key :ind-clean-air-portfolio/entityId))
+
+  (relation :ind-clean-air-portfolio/councilApprovalVerifiedByLedger
+    (:from :ind-clean-air-portfolio/CouncilApproval)
+    (:to :ind-clean-air-portfolio/ApprovalLedgerEntry)
+    (:foreign-key :ind-clean-air-portfolio/entityId))
+
+  (relation :ind-clean-air-portfolio/interventionGovernedByFramework
+    (:from :ind-clean-air-portfolio/AirQualityIntervention)
+    (:to :ind-clean-air-portfolio/RegulatoryFramework)
+    (:foreign-key :ind-clean-air-portfolio/entityId))
+
+  (action :ind-clean-air-portfolio/register-intervention-candidate
+    (:target :ind-clean-air-portfolio/AirQualityIntervention)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new candidate intervention from an NCAP city or state action plan into the portfolio pool."))
+
+  (action :ind-clean-air-portfolio/submit-evidence-dossier
+    (:target :ind-clean-air-portfolio/EvidenceDossier)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits an evidence dossier for independent verification against the approval ledger."))
+
+  (action :ind-clean-air-portfolio/verify-ledger-approval
+    (:target :ind-clean-air-portfolio/ApprovalLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Independently re-derives evidence-completeness or council-approval status from a ledger entry."))
+
+  (action :ind-clean-air-portfolio/commit-governor-decision
+    (:target :ind-clean-air-portfolio/AirQualityIntervention)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commits a candidate intervention into the portfolio when evidence and council approval are independently verified."))
+
+  (action :ind-clean-air-portfolio/compute-portfolio-ranking
+    (:target :ind-clean-air-portfolio/PortfolioRanking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ranks committed interventions by transparent priority score using exposure-reduction, equity, feasibility, and confidence weights."))
+
+)
