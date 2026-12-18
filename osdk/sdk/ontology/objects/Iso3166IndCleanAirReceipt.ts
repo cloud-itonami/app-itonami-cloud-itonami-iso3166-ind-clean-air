@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { Iso3166IndCleanAirSchemeEntry } from './Iso3166IndCleanAirSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -14,30 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PortfolioRanking {
+export namespace Iso3166IndCleanAirReceipt {
   export type PropertyKeys =
-    | 'committedCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'rankingTimestamp'
-    | 'rankingVersion'
-    | 'scoringWeights'
-    | 'totalCandidates'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
-  export type Links = {};
+  export interface Links {
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166IndCleanAirSchemeEntry>;
+  }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommittedCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly committedCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +58,6 @@ export namespace PortfolioRanking {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -71,27 +70,39 @@ export namespace PortfolioRanking {
     /**
      *   property status: active
      *
-     *   display name: 'RankingTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rankingTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RankingVersion'
+     *   display name: 'ReceiptId'
      */
-    readonly rankingVersion: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScoringWeights'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scoringWeights: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalCandidates'
+     *   display name: 'RootCid'
      */
-    readonly totalCandidates: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,38 +115,44 @@ export namespace PortfolioRanking {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PortfolioRanking, PortfolioRanking.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166IndCleanAirReceipt, Iso3166IndCleanAirReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PortfolioRanking.Props = keyof PortfolioRanking.Props,
-  > = $Osdk.Instance<PortfolioRanking, OPTIONS, K>;
+    K extends keyof Iso3166IndCleanAirReceipt.Props = keyof Iso3166IndCleanAirReceipt.Props,
+  > = $Osdk.Instance<Iso3166IndCleanAirReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PortfolioRanking.Props = keyof PortfolioRanking.Props,
+    K extends keyof Iso3166IndCleanAirReceipt.Props = keyof Iso3166IndCleanAirReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PortfolioRanking extends $ObjectTypeDefinition {
+export interface Iso3166IndCleanAirReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PortfolioRanking';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166IndCleanAirReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PortfolioRanking.ObjectSet;
-    props: PortfolioRanking.Props;
-    linksType: PortfolioRanking.Links;
-    strictProps: PortfolioRanking.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PortfolioRanking';
-    description: 'A ranked list of committed interventions produced by the portfolio selector.';
-    displayName: 'Portfolio Ranking';
+    objectSet: Iso3166IndCleanAirReceipt.ObjectSet;
+    props: Iso3166IndCleanAirReceipt.Props;
+    linksType: Iso3166IndCleanAirReceipt.Links;
+    strictProps: Iso3166IndCleanAirReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166IndCleanAirReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-IND-CLEAN-AIR.';
+    displayName: 'ISO3166-IND-CLEAN-AIR Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,22 +160,24 @@ export interface PortfolioRanking extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      schemeEntry: $ObjectMetadata.Link<Iso3166IndCleanAirSchemeEntry, false>;
+    };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommittedCount'
+       *   display name: 'CanonicalTargetId'
        */
-      committedCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,12 +193,6 @@ export interface PortfolioRanking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -192,27 +205,39 @@ export interface PortfolioRanking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RankingTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      rankingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RankingVersion'
+       *   display name: 'ReceiptId'
        */
-      rankingVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScoringWeights'
+       *   display name: 'RepositoryAnchorId'
        */
-      scoringWeights: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalCandidates'
+       *   display name: 'RootCid'
        */
-      totalCandidates: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,22 +250,28 @@ export interface PortfolioRanking extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PortfolioRanking';
+    rid: 'ri.Iso3166IndCleanAirReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PortfolioRanking = {
+export const Iso3166IndCleanAirReceipt = {
   type: 'object',
-  apiName: 'PortfolioRanking',
+  apiName: 'Iso3166IndCleanAirReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PortfolioRanking',
+    rid: 'ri.Iso3166IndCleanAirReceipt',
   },
-} satisfies PortfolioRanking & { internalDoNotUseMetadata: { rid: string } } as PortfolioRanking;
+} satisfies Iso3166IndCleanAirReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166IndCleanAirReceipt;

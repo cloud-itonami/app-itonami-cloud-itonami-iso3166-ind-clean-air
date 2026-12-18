@@ -1,22 +1,16 @@
-export {
-  commitGovernorDecision,
-  computePortfolioRanking,
-  registerInterventionCandidate,
-  submitEvidenceDossier,
-  verifyLedgerApproval,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AirQualityIntervention,
-  ApprovalLedgerEntry,
-  CouncilApproval,
-  EvidenceDossier,
-  PortfolioRanking,
-  RegulatoryFramework,
+  RepositoryAnchor,
+  Iso3166IndCleanAirConceptNode,
+  Iso3166IndCleanAirCrosswalkEdge,
+  Iso3166IndCleanAirReceipt,
+  Iso3166IndCleanAirSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

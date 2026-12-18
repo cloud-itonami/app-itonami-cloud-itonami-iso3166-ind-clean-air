@@ -1,42 +1,34 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
   "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166IndClea",
-  "ontologySha256": "aa246d58aae3182e3391b8271e947086c699e410452dbbba688283f0b9419669",
-  "ontologyMetadataSha256": "c49bf28a405688e78580356ddac01764aac30ccb07b5fdd5e1fa258b79d8c02e",
-  "sdkTreeSha256": "f6f47876a68e8dbd736e6c06852b09d82089e85330b5c30ac5981014a954534d",
-  "fileCount": 19,
+  "ontologySha256": "07386aeaa41832b94a4c3def1b06da0640fa8d608ab22eade5986045f9198797",
+  "ontologyMetadataSha256": "64bcc5944bba9810a326d73576fadfdb44e37ff94102e8d2a59ada3c8bf233aa",
+  "sdkTreeSha256": "5619ede20514fec9e6ebd6fc02e705daa098f1100be31aa8ec35e1bda0826b49",
+  "fileCount": 17,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "06706a65a0de6da90ae01ab773fb5e1a2ac66635523959b5f4b6c59d63baab09"
+      "sha256": "3eb9f139e6a9b9fb0106fb766879117982ed5bd393e0b14339d0ea9699f40c76"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "64c962beab0d3fbe04233e1f16732e7077aec9659882b004f3061189a0306f62"
+      "sha256": "3f7450dbef416f8444d17bf699b28f6a9b197b03a0fd42f231db503757fcaf5b"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "235c426a851b90899a6711e13d6226547e117bf82c9de1d371a39a88aa2dc558"
+      "sha256": "086a4b07bcb80a462cb8cf34ac93f890d7179780e6a469707329754b1a516aef"
     },
     {
-      "path": "sdk/ontology/actions/commitGovernorDecision.ts",
-      "sha256": "07ee4b65dabfe1f0308381388f0844070dfa883a907f965e2a16f97bb73498dd"
+      "path": "sdk/ontology/actions/confirmTaxonomyScheme.ts",
+      "sha256": "db64ebafd0c9c4e41a6834e744e904547c5b3ed46bf4bc19cd6a3238fa60b015"
     },
     {
-      "path": "sdk/ontology/actions/computePortfolioRanking.ts",
-      "sha256": "74fed4a3c3eff5638cf94a025c9cd11f3f94b11267b8adc7881f42b3bbd48476"
+      "path": "sdk/ontology/actions/recordCrosswalkEdge.ts",
+      "sha256": "833e89c582fe94149bc51df35eae2d481ba9a090ccaa3e1803e1ad5a035da798"
     },
     {
-      "path": "sdk/ontology/actions/registerInterventionCandidate.ts",
-      "sha256": "c823757716602be360586311580243d1ac9d03e9259732104b9971f36c0291f9"
-    },
-    {
-      "path": "sdk/ontology/actions/submitEvidenceDossier.ts",
-      "sha256": "ace5ec403b73f387981da4c47bcf0fd18aef0bacf9f82a9c2d997fbeb4ed09b2"
-    },
-    {
-      "path": "sdk/ontology/actions/verifyLedgerApproval.ts",
-      "sha256": "284285ceaceca20549dabc2d0da1519aa44ccd41a2200e9a158673bfa8004444"
+      "path": "sdk/ontology/actions/registerConceptNode.ts",
+      "sha256": "89c904247632142f75676e594f7856679d07e19b4ce375de651d37075c42ceed"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +40,35 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "d3b1cc83d8e5969ce7b55e12d97657318114cca8a8d3235b980dd9603bf35564"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "b22efbcf6bafecca511cdf2bde4a7ae66f8ab6f324da5b4f610463211a4c5e66"
+      "sha256": "d91c92b15cc4e2592d4473eb9d886bb7f622b7998e77cba6df43e9759aca35be"
     },
     {
-      "path": "sdk/ontology/objects/AirQualityIntervention.ts",
-      "sha256": "9e93e2c63c681350e0af6b428198573e51d9d2cf311d85037c5f08073c2bc466"
+      "path": "sdk/ontology/objects/BunruiTaikeiScheme.ts",
+      "sha256": "e00cfaea2b37350a6b124d7ade878deba75fe24072c78afbf7354a8d1b8ddc34"
     },
     {
-      "path": "sdk/ontology/objects/ApprovalLedgerEntry.ts",
-      "sha256": "4b9d3cbf372dd3afca0564f7a4de32b1761c863fb2161866bdc25b0ea7fcce3d"
+      "path": "sdk/ontology/objects/Iso3166IndCleanAirConceptNode.ts",
+      "sha256": "36cf91b1d421729795b665faf6aa0ba2099086f172f143f0410290f589b67574"
     },
     {
-      "path": "sdk/ontology/objects/CouncilApproval.ts",
-      "sha256": "a3053a0a4a1d97006c454a8c5c2927ef20338c63ede29efd77bc83917fe5a856"
+      "path": "sdk/ontology/objects/Iso3166IndCleanAirCrosswalkEdge.ts",
+      "sha256": "4181c5129469e081b157ce0abde244889e8c50669c4badb51fda63c78f8dfc01"
     },
     {
-      "path": "sdk/ontology/objects/EvidenceDossier.ts",
-      "sha256": "208a42ca769bd535e49571e29dac9df782186f239151f54982373f8e93602de4"
+      "path": "sdk/ontology/objects/Iso3166IndCleanAirReceipt.ts",
+      "sha256": "a1f01146f757da64e531bf0542956ceacb8df62bf96435e66d138f308a650dfe"
     },
     {
-      "path": "sdk/ontology/objects/PortfolioRanking.ts",
-      "sha256": "e26e5968ab2a41576a4f48f34146c5ea85bd10158d5226d514057e5eeef501df"
+      "path": "sdk/ontology/objects/Iso3166IndCleanAirSchemeEntry.ts",
+      "sha256": "8f1db8b83fd5c2a59d9c51f6543c143e0a3e1b778193446b8c057db33f1cfaa4"
     },
     {
-      "path": "sdk/ontology/objects/RegulatoryFramework.ts",
-      "sha256": "9b1db8ec73e46a2733c7f4fd7c11e70dea4e48937cfba53ca716c9ee9457775e"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "4b3b31d4241c30a9e91e4ce0e6776f5a75cb895ac879fae432992fac13f87e98"
     },
     {
       "path": "sdk/ontology/queries.ts",

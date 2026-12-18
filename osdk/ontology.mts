@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,291 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objAirQualityIntervention = defineObject({
-  apiName: "AirQualityIntervention",
-  displayName: "Candidate Intervention",
-  pluralDisplayName: "Candidate Interventions",
-  description: "A candidate air-quality intervention proposed by an NCAP city or state action plan, ranked by the portfolio selector.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objIso3166IndCleanAirSchemeEntry = defineObject({
+  apiName: "Iso3166IndCleanAirSchemeEntry",
+  displayName: "ISO3166-IND-CLEAN-AIR Scheme Entry",
+  pluralDisplayName: "ISO3166-IND-CLEAN-AIR Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-IND-CLEAN-AIR).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    interventionName: str(),
-    cityCode: str(),
-    stateCode: str(),
-    pm25ExposureReduction: dbl(),
-    equityScore: dbl(),
-    feasibilityScore: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objEvidenceDossier = defineObject({
-  apiName: "EvidenceDossier",
-  displayName: "Evidence Dossier",
-  pluralDisplayName: "Evidence Dossiers",
-  description: "An independently verifiable evidence package supporting a candidate intervention, checked against the approval ledger.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objIso3166IndCleanAirConceptNode = defineObject({
+  apiName: "Iso3166IndCleanAirConceptNode",
+  displayName: "ISO3166-IND-CLEAN-AIR Concept Node",
+  pluralDisplayName: "ISO3166-IND-CLEAN-AIR Concept Nodes",
+  description: "Deterministic classification node implementing oac.KuniChiikiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    dossierReference: str(),
-    evidenceCompleteness: dbl(),
-    verificationStatus: str(),
-    ledgerEntryId: str(),
-    submittedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objCouncilApproval = defineObject({
-  apiName: "CouncilApproval",
-  displayName: "Council Approval Record",
-  pluralDisplayName: "Council Approval Records",
-  description: "An approval record from a governing council, independently re-derived by the governor layer.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objIso3166IndCleanAirCrosswalkEdge = defineObject({
+  apiName: "Iso3166IndCleanAirCrosswalkEdge",
+  displayName: "ISO3166-IND-CLEAN-AIR Crosswalk Edge",
+  pluralDisplayName: "ISO3166-IND-CLEAN-AIR Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ISO3166-IND-CLEAN-AIR concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    approvalReference: str(),
-    approvalStatus: str(),
-    councilBody: str(),
-    approvalDate: ts(),
-    ledgerEntryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objApprovalLedgerEntry = defineObject({
-  apiName: "ApprovalLedgerEntry",
-  displayName: "Approval Ledger Entry",
-  pluralDisplayName: "Approval Ledger Entrys",
-  description: "An immutable ledger entry used by the governor to independently verify evidence and council approvals.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objIso3166IndCleanAirReceipt = defineObject({
+  apiName: "Iso3166IndCleanAirReceipt",
+  displayName: "ISO3166-IND-CLEAN-AIR Yataverse Receipt",
+  pluralDisplayName: "ISO3166-IND-CLEAN-AIR Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ISO3166-IND-CLEAN-AIR.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    ledgerHash: str(),
-    verificationResult: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
     verifiedAt: ts(),
-    immutable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objPortfolioRanking = defineObject({
-  apiName: "PortfolioRanking",
-  displayName: "Portfolio Ranking",
-  pluralDisplayName: "Portfolio Rankings",
-  description: "A ranked list of committed interventions produced by the portfolio selector.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    rankingTimestamp: ts(),
-    totalCandidates: int(),
-    committedCount: int(),
-    scoringWeights: str(),
-    rankingVersion: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRegulatoryFramework = defineObject({
-  apiName: "RegulatoryFramework",
-  displayName: "Regulatory Framework",
-  pluralDisplayName: "Regulatory Frameworks",
-  description: "A regulatory framework or policy instrument governing NCAP interventions in a given jurisdiction.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    frameworkName: str(),
-    jurisdictionCode: str(),
-    effectiveDate: ts(),
-    isActive: bool(),
-    regulatoryBody: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkInterventionHasEvidenceDossier = defineLink({
-  apiName: "interventionHasEvidenceDossier",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objAirQualityIntervention,
+    object: objIso3166IndCleanAirSchemeEntry,
     metadata: {
-      apiName: "evidenceDossiers",
-      displayName: "evidenceDossiers",
-      pluralDisplayName: "evidenceDossiers",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEvidenceDossier,
+    object: objIso3166IndCleanAirConceptNode,
     metadata: {
-      apiName: "intervention",
-      displayName: "intervention",
-      pluralDisplayName: "intervention",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkInterventionHasCouncilApproval = defineLink({
-  apiName: "interventionHasCouncilApproval",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objAirQualityIntervention,
+    object: objIso3166IndCleanAirConceptNode,
     metadata: {
-      apiName: "councilApprovals",
-      displayName: "councilApprovals",
-      pluralDisplayName: "councilApprovals",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCouncilApproval,
+    object: objIso3166IndCleanAirCrosswalkEdge,
     metadata: {
-      apiName: "intervention",
-      displayName: "intervention",
-      pluralDisplayName: "intervention",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkEvidenceDossierVerifiedByLedger = defineLink({
-  apiName: "evidenceDossierVerifiedByLedger",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objEvidenceDossier,
+    object: objIso3166IndCleanAirSchemeEntry,
     metadata: {
-      apiName: "ledgerEntries",
-      displayName: "ledgerEntries",
-      pluralDisplayName: "ledgerEntries",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objApprovalLedgerEntry,
+    object: objIso3166IndCleanAirReceipt,
     metadata: {
-      apiName: "evidenceDossier",
-      displayName: "evidenceDossier",
-      pluralDisplayName: "evidenceDossier",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkCouncilApprovalVerifiedByLedger = defineLink({
-  apiName: "councilApprovalVerifiedByLedger",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "iso3166IndCleanAirToRepositoryAnchor",
   one: {
-    object: objCouncilApproval,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "ledgerEntries",
-      displayName: "ledgerEntries",
-      pluralDisplayName: "ledgerEntries",
+      apiName: "iso3166IndCleanAirGovernedRecords",
+      displayName: "iso3166IndCleanAirGovernedRecords",
+      pluralDisplayName: "iso3166IndCleanAirGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objApprovalLedgerEntry,
+    object: objIso3166IndCleanAirSchemeEntry,
     metadata: {
-      apiName: "councilApproval",
-      displayName: "councilApproval",
-      pluralDisplayName: "councilApproval",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkInterventionGovernedByFramework = defineLink({
-  apiName: "interventionGovernedByFramework",
+export const linkToCanonicalParent = defineLink({
+  apiName: "iso3166IndCleanAirToCanonicalParent",
   one: {
-    object: objAirQualityIntervention,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "regulatoryFrameworks",
-      displayName: "regulatoryFrameworks",
-      pluralDisplayName: "regulatoryFrameworks",
+      apiName: "iso3166IndCleanAirSchemeItems",
+      displayName: "iso3166IndCleanAirSchemeItems",
+      pluralDisplayName: "iso3166IndCleanAirSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRegulatoryFramework,
+    object: objIso3166IndCleanAirSchemeEntry,
     metadata: {
-      apiName: "intervention",
-      displayName: "intervention",
-      pluralDisplayName: "intervention",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionRegisterInterventionCandidate = defineCreateObjectAction({
-  objectType: objAirQualityIntervention,
-  apiName: "register-intervention-candidate",
-  displayName: "Register Intervention Candidate",
-  description: "Registers a new candidate intervention from an NCAP city or state action plan into the portfolio pool.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objIso3166IndCleanAirSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ISO3166-IND-CLEAN-AIR scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    interventionName: reqStr(),
-    cityCode: reqStr(),
-    stateCode: reqStr(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -322,17 +363,17 @@ export const actionRegisterInterventionCandidate = defineCreateObjectAction({
   },
 });
 
-export const actionSubmitEvidenceDossier = defineCreateObjectAction({
-  objectType: objEvidenceDossier,
-  apiName: "submit-evidence-dossier",
-  displayName: "Submit Evidence Dossier",
-  description: "Submits an evidence dossier for independent verification against the approval ledger.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objIso3166IndCleanAirConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ISO3166-IND-CLEAN-AIR concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    dossierReference: reqStr(),
-    evidenceCompleteness: reqDbl(),
-    verificationStatus: reqStr(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -341,55 +382,17 @@ export const actionSubmitEvidenceDossier = defineCreateObjectAction({
   },
 });
 
-export const actionVerifyLedgerApproval = defineCreateObjectAction({
-  objectType: objApprovalLedgerEntry,
-  apiName: "verify-ledger-approval",
-  displayName: "Verify Ledger Approval",
-  description: "Independently re-derives evidence-completeness or council-approval status from a ledger entry.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objIso3166IndCleanAirCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ISO3166-IND-CLEAN-AIR.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    ledgerHash: reqStr(),
-    verificationResult: reqStr(),
-    verifiedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCommitGovernorDecision = defineCreateObjectAction({
-  objectType: objAirQualityIntervention,
-  apiName: "commit-governor-decision",
-  displayName: "Commit Governor Decision",
-  description: "Commits a candidate intervention into the portfolio when evidence and council approval are independently verified.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    interventionName: reqStr(),
-    cityCode: reqStr(),
-    stateCode: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionComputePortfolioRanking = defineCreateObjectAction({
-  objectType: objPortfolioRanking,
-  apiName: "compute-portfolio-ranking",
-  displayName: "Compute Portfolio Ranking",
-  description: "Ranks committed interventions by transparent priority score using exposure-reduction, equity, feasibility, and confidence weights.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    rankingTimestamp: reqTs(),
-    totalCandidates: reqInt(),
-    committedCount: reqInt(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
